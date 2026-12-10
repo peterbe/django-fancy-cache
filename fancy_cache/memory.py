@@ -52,10 +52,10 @@ def find_urls(
     typing.Tuple[str, str, typing.Optional[typing.Dict[str, int]]], None, None
 ]:
     if USE_MEMCACHED_CAS is True:
-        stored_value = cache._cache.get(REMEMBERED_URLS_KEY)
+        cached_remembered_urls = cache._cache.get(REMEMBERED_URLS_KEY)
     else:
-        stored_value = cache.get(REMEMBERED_URLS_KEY)
-    remembered_urls = load_remembered_urls(stored_value)
+        cached_remembered_urls = cache.get(REMEMBERED_URLS_KEY)
+    remembered_urls = load_remembered_urls(cached_remembered_urls)
     keys_to_delete = []
     if urls:
         regexes = _urls_to_regexes(urls)
@@ -129,11 +129,13 @@ def delete_keys_cas(keys_to_delete: typing.List[str]) -> bool:
     result = False
     tries = 0
     while result is False and tries < 100:
-        stored_value, cas_token = cache._cache.gets(REMEMBERED_URLS_KEY)
-        if stored_value is None:
+        cached_remembered_urls, cas_token = cache._cache.gets(
+            REMEMBERED_URLS_KEY
+        )
+        if cached_remembered_urls is None:
             return False
 
-        remembered_urls = load_remembered_urls(stored_value)
+        remembered_urls = load_remembered_urls(cached_remembered_urls)
         remembered_urls = delete_keys(keys_to_delete, remembered_urls)
         result = cache._cache.cas(
             REMEMBERED_URLS_KEY,

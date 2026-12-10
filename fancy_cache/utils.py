@@ -28,7 +28,9 @@ def filter_remembered_urls(
 
 
 def load_remembered_urls(
-    stored_value: typing.Union[None, bytes, typing.Dict[str, typing.Any]],
+    cached_remembered_urls: typing.Union[
+        None, bytes, typing.Dict[str, typing.Any]
+    ],
 ) -> typing.Dict[str, typing.Any]:
     """
     Turn the value stored under REMEMBERED_URLS_KEY back into a dict.
@@ -42,15 +44,15 @@ def load_remembered_urls(
     as a list. It is turned back into a tuple, which is the shape
     filter_remembered_urls keeps.
     """
-    if stored_value is None:
+    if cached_remembered_urls is None:
         return {}
-    if isinstance(stored_value, bytes):
-        decoded = json.loads(zlib.decompress(stored_value).decode())
+    if isinstance(cached_remembered_urls, bytes):
+        decoded = json.loads(zlib.decompress(cached_remembered_urls).decode())
         return {
             url: tuple(value) if isinstance(value, list) else value
             for url, value in decoded.items()
         }
-    return stored_value
+    return cached_remembered_urls
 
 
 def dump_remembered_urls(

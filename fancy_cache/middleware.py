@@ -234,15 +234,15 @@ class FancyUpdateCacheMiddleware(UpdateCacheMiddleware):
         result = False
         tries = 0  # Make sure an unexpected error doesn't cause a loop
         while result is False and tries <= 100:
-            stored_value, cas_token = self.cache._cache.gets(
+            cached_remembered_urls, cas_token = self.cache._cache.gets(
                 REMEMBERED_URLS_KEY
             )
 
-            if stored_value is None:
+            if cached_remembered_urls is None:
                 # No cache entry; set the cache using `cache.set`.
                 return False
 
-            remembered_urls = load_remembered_urls(stored_value)
+            remembered_urls = load_remembered_urls(cached_remembered_urls)
             remembered_urls = filter_remembered_urls(remembered_urls)
             remembered_urls[url] = (cache_key, expiration_time)
 
