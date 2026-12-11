@@ -25,17 +25,17 @@ class TestViews(unittest.TestCase):
         response = views.home(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         # do it again
         response = views.home(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertEqual(random_string_1, random_string_2)
 
@@ -46,17 +46,17 @@ class TestViews(unittest.TestCase):
         response = views.home(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         # do it again
         response = views.home(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertEqual(random_string_1, random_string_2)
 
@@ -67,17 +67,17 @@ class TestViews(unittest.TestCase):
         response = views.home2(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         # do it again
         response = views.home2(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertEqual(random_string_1, random_string_2)
 
@@ -86,7 +86,7 @@ class TestViews(unittest.TestCase):
         response = views.home2(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue(random_string_1 != random_string_2)
 
@@ -96,26 +96,26 @@ class TestViews(unittest.TestCase):
         response = views.home3(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue("In your HTML" in response.content.decode("utf8"))
         extra_random_1 = re.findall(
-            "In your HTML:(\w+)", response.content.decode("utf8")
+            r"In your HTML:(\w+)", response.content.decode("utf8")
         )[0]
 
         response = views.home3(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         extra_random_2 = re.findall(
-            "In your HTML:(\w+)", response.content.decode("utf8")
+            r"In your HTML:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue("In your HTML" in response.content.decode("utf8"))
         self.assertEqual(random_string_1, random_string_2)
@@ -129,7 +129,7 @@ class TestViews(unittest.TestCase):
         response = views.home3(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         self.assertTrue("In your HTML" not in response.content.decode("utf8"))
 
@@ -139,26 +139,26 @@ class TestViews(unittest.TestCase):
         response = views.home4(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue("In your HTML" in response.content.decode("utf8"))
         extra_random_1 = re.findall(
-            "In your HTML:(\w+)", response.content.decode("utf8")
+            r"In your HTML:(\w+)", response.content.decode("utf8")
         )[0]
 
         response = views.home4(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         extra_random_2 = re.findall(
-            "In your HTML:(\w+)", response.content.decode("utf8")
+            r"In your HTML:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue("In your HTML" in response.content.decode("utf8"))
         self.assertEqual(random_string_1, random_string_2)
@@ -170,20 +170,20 @@ class TestViews(unittest.TestCase):
         response = views.home5(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         request = self.factory.get("/4", {"foo": "baz"})
         response = views.home5(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue(random_string_1 != random_string_2)
 
@@ -191,10 +191,10 @@ class TestViews(unittest.TestCase):
         response = views.home5(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_3 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertEqual(random_string_2, random_string_3)
 
@@ -203,20 +203,20 @@ class TestViews(unittest.TestCase):
         response = views.home5bis(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         request = self.factory.get("/4", {"foo": "baz"})
         response = views.home5bis(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue(random_string_1 != random_string_2)
 
@@ -224,10 +224,10 @@ class TestViews(unittest.TestCase):
         response = views.home5bis(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_3 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertEqual(random_string_2, random_string_3)
 
@@ -335,10 +335,10 @@ class TestViews(unittest.TestCase):
         response = views.home7(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         # clear second cache backend
@@ -346,7 +346,7 @@ class TestViews(unittest.TestCase):
         response = views.home7(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue(random_string_1 != random_string_2)
 
@@ -359,16 +359,16 @@ class TestViews(unittest.TestCase):
         response = views.home8(request)
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
-            re.findall("Random:\w+", response.content.decode("utf8"))
+            re.findall(r"Random:\w+", response.content.decode("utf8"))
         )
         random_string_1 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
 
         response = views.home8(request)
         self.assertEqual(response.status_code, 200)
         random_string_2 = re.findall(
-            "Random:(\w+)", response.content.decode("utf8")
+            r"Random:(\w+)", response.content.decode("utf8")
         )[0]
         self.assertTrue(random_string_1 != random_string_2)
 
