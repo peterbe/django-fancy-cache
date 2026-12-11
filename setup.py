@@ -2,7 +2,6 @@ import codecs
 import os
 import re
 
-
 # Prevent spurious errors during `python setup.py test`, a la
 # http://www.eby-sarna.com/pipermail/peak/2010-May/003357.html:
 try:

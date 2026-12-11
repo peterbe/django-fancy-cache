@@ -2,6 +2,7 @@
 Middleware based on Django's cache middleware.
 See https://github.com/django/django/blob/main/django/middleware/cache.py
 """
+
 import functools
 import logging
 import time
