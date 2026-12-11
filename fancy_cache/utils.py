@@ -59,7 +59,12 @@ def dump_remembered_urls(
     remembered_urls: typing.Dict[str, typing.Any], compress: bool
 ) -> typing.Union[bytes, typing.Dict[str, typing.Any]]:
     """
-    The value to store under REMEMBERED_URLS_KEY; see load_remembered_urls.
+    Turn the remembered URLs dict into the value to store under
+    REMEMBERED_URLS_KEY.
+
+    With compress=True (FANCY_COMPRESS_REMEMBERED_URLS) that is the dict as
+    zlib-compressed JSON, which is smaller but costs CPU on every write.
+    Otherwise it is the dict itself. load_remembered_urls reverses this.
     """
     if compress:
         return zlib.compress(json.dumps(remembered_urls).encode())
