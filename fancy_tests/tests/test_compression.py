@@ -120,6 +120,28 @@ class CompressedRememberedUrlsTests:
         stored = json.loads(zlib.decompress(self.stored_remembered_urls()))
         self.assertEqual(sorted(stored), ["/page1/", "/page2/"])
 
+    def test_expired_urls_are_still_dropped(self):
+        """
+        Expiry is what stops the remembered URLs growing without limit, so
+        it must keep working on URLs read back from the compressed entry.
+        """
+        now = int(time.time())
+        self.cache.set("expired-page-cache-key", "cached response")
+        self.cache.set("live-page-cache-key", "cached response")
+        self.store_remembered_urls(
+            zlib.compress(
+                json.dumps(
+                    {
+                        "/expired/": ("expired-page-cache-key", now - 1),
+                        "/live/": ("live-page-cache-key", now + 60),
+                    }
+                ).encode()
+            )
+        )
+        self.get("/page1/")
+        stored = json.loads(zlib.decompress(self.stored_remembered_urls()))
+        self.assertEqual(sorted(stored), ["/live/", "/page1/"])
+
 
 class TestCompressedRememberedUrlsLocMem(
     CompressedRememberedUrlsTests, unittest.TestCase
