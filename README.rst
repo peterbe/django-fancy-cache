@@ -231,6 +231,18 @@ Or to run it without ``tox`` you can simply run::
 Changelog
 ---------
 
+1.4.0
+    * Fix Django's own ``cache_page`` and ``CacheMiddleware`` failing with
+      "object has no attribute 'cache'" once ``fancy_cache`` is imported
+      (Django 4.1+).
+    * Fix ``FANCY_COMPRESS_REMEMBERED_URLS`` forgetting every remembered
+      URL except the most recently cached one, so purges missed stale pages.
+    * Fix ``find_urls(purge=True)`` raising ``KeyError`` when two processes
+      purge the same URL, and ``InvalidCacheKey`` on Memcached for long URLs.
+      Purging now also deletes the URL's hit and miss counts.
+    * Add support for Python 3.12, 3.13, 3.14 and Django 5.2, 6.0, 6.1
+    * Drop support for Python < 3.11 and Django < 5.2
+
 1.3.1
     * Fix a bug whereby ``FANCY_COMPRESS_REMEMBERED_URLS`` setting
       raises a TypeError upon first implementation.
