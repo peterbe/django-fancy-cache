@@ -1,4 +1,0 @@
-# Tests
-fabric
-pylibmc
-sphinx
