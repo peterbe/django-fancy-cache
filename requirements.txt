@@ -1,5 +1,0 @@
-# Tests
-fabric
-pylibmc
-pymemcache
-sphinx
