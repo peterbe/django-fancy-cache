@@ -42,7 +42,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "urls",
             nargs="*",
-            help="URL patterns to show, where * matches anything",
+            help="URL patterns to list, or purge with --purge; * is a wildcard",
         )
         parser.add_argument(
             "-p",
