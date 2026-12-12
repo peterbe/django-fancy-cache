@@ -24,9 +24,7 @@ running this will purge all cached URLs::
 If you enable `FANCY_REMEMBER_STATS_ALL_URLS` you can get a tally for each
 URL how many cache HITS and MISSES it has had.
 
-""" % dict(
-    this_file=_this_wo_ext
-)
+""" % dict(this_file=_this_wo_ext)
 
 from optparse import make_option
 
