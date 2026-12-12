@@ -240,6 +240,8 @@ Changelog
     * Fix ``find_urls(purge=True)`` raising ``KeyError`` when two processes
       purge the same URL, and ``InvalidCacheKey`` on Memcached for long URLs.
       Purging now also deletes the URL's hit and miss counts.
+    * Fix the ``fancy-urls`` management command rejecting URL patterns and
+      crashing when it shows hit and miss counts.
     * Add support for Python 3.12, 3.13, 3.14 and Django 5.2, 6.0, 6.1
     * Drop support for Python < 3.11 and Django < 5.2
 
