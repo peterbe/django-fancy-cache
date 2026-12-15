@@ -10,7 +10,7 @@ def cache_page(
     *,
     cache: str = None,
     key_prefix: str = None,
-    **kwargs
+    **kwargs,
 ) -> typing.Callable:
     return decorator_from_middleware_with_args(FancyCacheMiddleware)(
         page_timeout=timeout, cache_alias=cache, key_prefix=key_prefix, **kwargs
