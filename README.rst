@@ -141,16 +141,16 @@ flag and enabling ``cas`` in your ``CACHES`` settings:
      }
 
 The second way to inspect all recorded URLs is to use the
-``fancy-cache`` management command. This is only available if you have
+``fancy-urls`` management command. This is only available if you have
 added ``fancy_cache`` to your ``INSTALLED_APPS`` setting. Now you can do
 this::
 
-    $ ./manage.py fancy-cache --help
-    $ ./manage.py fancy-cache
-    $ ./manage.py fancy-cache /some/searchpath /or/like/*/this.*
-    $ ./manage.py fancy-cache /some/place/* --purge
+    $ ./manage.py fancy-urls --help
+    $ ./manage.py fancy-urls
+    $ ./manage.py fancy-urls /some/searchpath /or/like/*/this.*
+    $ ./manage.py fancy-urls /some/place/* --purge
     $ # or to purge them all!
-    $ ./manage.py fancy-cache --purge
+    $ ./manage.py fancy-urls --purge
 
 Note, it will only print out URLs that if found (and purged, if
 applicable).
