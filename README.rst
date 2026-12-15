@@ -140,32 +140,17 @@ flag and enabling ``cas`` in your ``CACHES`` settings:
         }
      }
 
-All remembered URLs are stored in a single cache entry, which can outgrow
-your cache backend's item size limit (1MB by default for Memcached). To
-store that entry zlib-compressed, set:
-
-.. code:: python
-
-    # in settings.py
-
-    FANCY_COMPRESS_REMEMBERED_URLS = True
-
-Expect it to be roughly 3 times smaller. Every response that gets cached
-reads and rewrites the whole entry, so compression adds CPU time to each
-cache miss in proportion to the number of remembered URLs (tens of
-milliseconds at around 10,000 URLs).
-
 The second way to inspect all recorded URLs is to use the
-``fancy-cache`` management command. This is only available if you have
+``fancy-urls`` management command. This is only available if you have
 added ``fancy_cache`` to your ``INSTALLED_APPS`` setting. Now you can do
 this::
 
-    $ ./manage.py fancy-cache --help
-    $ ./manage.py fancy-cache
-    $ ./manage.py fancy-cache /some/searchpath /or/like/*/this.*
-    $ ./manage.py fancy-cache /some/place/* --purge
+    $ ./manage.py fancy-urls --help
+    $ ./manage.py fancy-urls
+    $ ./manage.py fancy-urls /some/searchpath /or/like/*/this.*
+    $ ./manage.py fancy-urls /some/place/* --purge
     $ # or to purge them all!
-    $ ./manage.py fancy-cache --purge
+    $ ./manage.py fancy-urls --purge
 
 Note, it will only print out URLs that if found (and purged, if
 applicable).
@@ -230,20 +215,6 @@ Or to run it without ``tox`` you can simply run::
 
 Changelog
 ---------
-
-1.4.0
-    * Fix Django's own ``cache_page`` and ``CacheMiddleware`` failing with
-      "object has no attribute 'cache'" once ``fancy_cache`` is imported
-      (Django 4.1+).
-    * Fix ``FANCY_COMPRESS_REMEMBERED_URLS`` forgetting every remembered
-      URL except the most recently cached one, so purges missed stale pages.
-    * Fix ``find_urls(purge=True)`` raising ``KeyError`` when two processes
-      purge the same URL, and ``InvalidCacheKey`` on Memcached for long URLs.
-      Purging now also deletes the URL's hit and miss counts.
-    * Fix the ``fancy-urls`` management command rejecting URL patterns and
-      crashing when it shows hit and miss counts.
-    * Add support for Python 3.12, 3.13, 3.14 and Django 5.2, 6.0, 6.1
-    * Drop support for Python < 3.11 and Django < 5.2
 
 1.3.1
     * Fix a bug whereby ``FANCY_COMPRESS_REMEMBERED_URLS`` setting
