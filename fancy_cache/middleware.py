@@ -2,6 +2,7 @@
 Middleware based on Django's cache middleware.
 See https://github.com/django/django/blob/main/django/middleware/cache.py
 """
+
 import functools
 import json
 import logging
@@ -392,7 +393,7 @@ class FancyCacheMiddleware(
         remember_stats_all_urls=getattr(
             settings, "FANCY_REMEMBER_STATS_ALL_URLS", False
         ),
-        **kwargs
+        **kwargs,
     ):
         super().__init__(get_response)
         # We need to differentiate between "provided, but using default value",

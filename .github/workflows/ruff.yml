@@ -1,0 +1,17 @@
+---
+name: Run ruff
+
+on: [push, pull_request]
+
+jobs:
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-python@v2
+        with:
+          python-version: '3.14'
+      - name: install ruff
+        run: pip install ruff==0.17.7
+      - name: Ruff
+        run: ruff format . --check
