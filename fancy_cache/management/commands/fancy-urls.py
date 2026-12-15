@@ -40,6 +40,11 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument(
+            "urls",
+            nargs="*",
+            help="URL patterns to list, or purge with --purge; * is a wildcard",
+        )
+        parser.add_argument(
             "-p",
             "--purge",
             dest="purge",
@@ -47,17 +52,22 @@ class Command(BaseCommand):
             help="Purge found URLs",
         )
 
-    args = "urls"
-
-    def handle(self, *urls, **options):
+    def handle(self, *args, **options):
         verbose = int(options["verbosity"]) > 1
         _count = 0
-        for url, cache_key, stats in find_urls(urls, purge=options["purge"]):
+        for url, cache_key, stats in find_urls(
+            options["urls"], purge=options["purge"]
+        ):
             _count += 1
             if stats:
-                self.stdout.write(url[:70].ljust(65)),
-                self.stdout.write("HITS", str(stats["hits"]).ljust(5)),
-                self.stdout.write("MISSES", str(stats["misses"]).ljust(5))
+                self.stdout.write(
+                    "%s HITS %s MISSES %s"
+                    % (
+                        url[:70].ljust(65),
+                        str(stats["hits"]).ljust(5),
+                        str(stats["misses"]).ljust(5),
+                    )
+                )
 
             else:
                 self.stdout.write(url)
